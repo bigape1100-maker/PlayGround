@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#111322">
+  <title>NEON COAST — Vice City Stories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="world"></canvas>
+    <div class="vignette"></div>
+    <div class="hud" id="hud">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">NC</span><div><b>NEON COAST</b><small>VICE CITY STORIES</small></div></div>
+        <div class="top-center"><span class="live-dot"></span><span id="district">OCEAN DRIVE</span><i></i><span id="clock">19:42</span><i></i><span id="weather">☀ CLEAR</span></div>
+        <div class="top-right"><span class="wanted-label">WANTED</span><div class="stars" id="stars">☆☆☆☆☆</div><span class="cash" id="cash">$ 2,450</span></div>
+      </header>
+      <section class="mission-card" id="mission-card">
+        <div class="mission-head"><span class="mission-icon">✦</span><span>STORY · 01</span><span class="mission-line"></span><span class="mission-state">IN PROGRESS</span></div>
+        <h1>THE LONG WAY <em>HOME</em></h1>
+        <p id="mission-copy">Take a ride along the coast. Find the <b>3 glowing drops</b> around the city.</p>
+        <div class="mission-progress"><div class="progress-track"><span id="progress"></span></div><span id="progress-label">0 / 3</span></div>
+      </section>
+      <div class="right-stack"><div class="minimap-wrap"><canvas id="minimap" width="190" height="190"></canvas><div class="map-tag">V C<span> / GRID 04</span></div><div class="map-compass">N</div></div><div class="radio-pill"><span class="equalizer"><i></i><i></i><i></i><i></i></span><div><b id="station">FLASH FM</b><small id="track">MIDNIGHT CITY · 1986</small></div><span class="radio-dial">♫</span></div></div>
+      <div class="bottom-left"><div class="health-row"><span>VITALS</span><div class="health-track"><i id="health"></i></div><b id="health-label">100</b></div><div class="cash-note"><span class="cash-glyph">$</span><div><b>POCKET CASH</b><small id="cash-small">$2,450</small></div></div></div>
+      <div class="vehicle-info hidden" id="vehicle-info"><span class="speed-number" id="speed">000</span><span class="speed-unit">KM/H</span><div class="vehicle-name"><b>STALLION</b><small>SPORT CLASSIC · 1986</small></div><div class="fuel"><span>FUEL</span><div><i></i></div></div></div>
+      <div class="toast" id="toast"><span>✦</span><b id="toast-text">Welcome to Vice City</b></div>
+      <div class="controls-hint" id="desktop-hint"><kbd>WASD</kbd> MOVE <kbd>SHIFT</kbd> SPRINT <kbd>E</kbd> ENTER / EXIT <kbd>SPACE</kbd> JUMP <kbd>DRAG</kbd> LOOK</div>
+      <div class="mobile-controls" id="mobile-controls">
+        <div class="joystick" id="joystick"><div class="joy-ring"></div><div class="joy-knob" id="joy-knob"></div></div>
+        <div class="mobile-actions"><button data-action="punch" class="action-btn punch"><span>✦</span><small>HIT</small></button><button data-action="jump" class="action-btn jump"><span>↟</span><small>JUMP</small></button><button data-action="sprint" class="action-btn sprint"><span>»</span><small>RUN</small></button><button data-action="enter" class="action-btn enter"><span>↗</span><small>ENTER</small></button></div>
+      </div>
+      <div class="vehicle-controls" id="vehicle-controls"><div class="steer-pair"><button data-drive="left">‹</button><button data-drive="right">›</button></div><div class="drive-pedals"><button data-drive="brake" class="brake"><b>◀</b><small>BRAKE</small></button><button data-drive="gas" class="gas"><b>▲</b><small>GAS</small></button></div><button data-action="exit" class="exit-car">EXIT <span>↙</span></button></div>
+      <div class="touch-look" id="touch-look"></div>
+    </div>
+    <div class="start-screen" id="start-screen">
+      <div class="start-sky"></div><div class="start-grain"></div>
+      <div class="start-nav"><div class="brand"><span class="brand-mark">NC</span><div><b>NEON COAST</b><small>VICE CITY STORIES</small></div></div><span class="edition">A SUNSET STATE OF MIND <i>✦</i></span></div>
+      <div class="start-copy"><span class="eyebrow"><i></i> THE CITY IS YOURS</span><h1>NEON<br><em>COAST</em></h1><p>One last summer. A million ways to get lost.</p><button id="play-button" class="play-button"><span>ENTER THE CITY</span><b>↗</b></button><div class="start-meta"><span>1986</span><i></i><span>VICE CITY, FLORIDA</span><i></i><span>FREE ROAM</span></div></div>
+      <div class="start-art"><div class="sun"></div><div class="art-palm palm-one"><i></i></div><div class="art-palm palm-two"><i></i></div><div class="art-city"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="art-road"></div><div class="art-car"><i></i></div><div class="art-water"></div></div>
+      <div class="start-footer"><span>© 1986 NEON COAST DEVELOPMENT</span><span>W A S D <b>TO EXPLORE</b></span><span>AN ORIGINAL OPEN-WORLD ADVENTURE</span></div>
+    </div>
+    <div class="loading-screen" id="loading-screen"><span class="loading-logo">NC</span><b>SETTING THE SCENE</b><div class="loading-bar"><i></i></div><small>OCEAN DRIVE · 19:42</small></div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
